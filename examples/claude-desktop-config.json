@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "coze-debug-mcp": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/coze-debug-mcp/dist/index.js"
+      ]
+    }
+  }
+}
