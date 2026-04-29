@@ -82,11 +82,18 @@ describe("guessLoggedInFromText", () => {
     expect(guessLoggedInFromText("工作流 空间 头像")).toBe(true);
   });
 
+  it("returns true for the personalized Coze homepage", async () => {
+    const { guessLoggedInFromText } = await import("../src/browser/session.js");
+
+    expect(guessLoggedInFromText("又见面啦，Dongmingre\n立即开始\n像朋友一样一直聊")).toBe(true);
+  });
+
   it("returns false when login prompts dominate the page text", async () => {
     const { guessLoggedInFromText } = await import("../src/browser/session.js");
 
     expect(guessLoggedInFromText("请先登录后查看工作流")).toBe(false);
   });
+
 });
 
 describe("openPage", () => {
