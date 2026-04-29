@@ -5,6 +5,7 @@ import { RUN_BUTTON_LABELS, WORKFLOW_PARAMETER_INPUT_SELECTORS } from "../browse
 import { ensureRunArtifactsDir } from "../trace/store.js";
 import { createRunId, createTraceId } from "../utils/ids.js";
 import { writePrettyJson } from "../utils/json.js";
+import { extractNodeDetailPanels } from "./detail-panel.js";
 import { captureDomSummary, captureScreenshot, captureVisibleText } from "./dom-capture.js";
 import { extractNodePanels } from "./extractor.js";
 import { startNetworkCapture } from "./network-capture.js";
@@ -63,6 +64,11 @@ export async function runWorkflowDebug(input: RunDebugInput): Promise<RunDebugRe
   const panelData = await extractNodePanels(page);
   warnings.push(...panelData.warnings);
   await writePrettyJson(path.join(artifactsDir, "node-panels.json"), panelData.nodes);
+
+  const detailPanelData = await extractNodeDetailPanels(page);
+  warnings.push(...detailPanelData.warnings);
+  await writePrettyJson(path.join(artifactsDir, "node-detail-panels.json"), detailPanelData.nodes);
+
   await writePrettyJson(path.join(artifactsDir, "warnings.json"), warnings);
 
   if (networkHandle) {
